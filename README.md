@@ -31,7 +31,10 @@ standard library only.
 On this instance's frozen dev window (2026-12-01 18:00 UTC to
 2026-12-02 18:00 UTC, 1,440 one-minute cbBTC bars) the bot replays
 to **+$7.51 net PnL over 8 trades with 0.26% max drawdown**, clearing
-the dev gate (net PnL above $0 after every fee).
+the dev gate (net PnL above $0 after every fee). The live race runs
+the 24 hours starting 15 minutes after the deadline (2026-12-02
+18:00 UTC); the bot's decisions are identical there — it cannot tell
+a replay from the live race.
 
 ## Run
 

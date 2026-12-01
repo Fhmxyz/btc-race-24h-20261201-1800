@@ -150,7 +150,13 @@ class Bot:
                         or (self.entry_bar is not None and i - self.entry_bar >= MAX_HOLD)
                     )
                     if exit_now:
-                        orders.append(self.sell_order(qty))
+                        # Never send a sell the replay would reject for
+                        # below_min_notional: a sub-$1 remainder is left to
+                        # the harness's end-of-window flattening instead.
+                        position_usd = (qty / float(10 ** self.qty_scale)) * close
+                        min_usd = self.min_notional / float(10 ** self.quote_scale)
+                        if position_usd >= min_usd:
+                            orders.append(self.sell_order(qty))
         return {"type": "reply", "seq": batch["seq"], "orders": orders}
 
 
